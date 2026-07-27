@@ -54,6 +54,11 @@ npm install && npm run dev
 - `GET /api/dashboard/summary` - All filters
 - `GET /api/demand`, `/api/backlog` - No filters
 - `GET /api/spending/*` - Summary, monthly, categories, transactions
+- `GET /api/restock-orders` - Restocking orders submitted this session (newest first)
+- `POST /api/restock-orders` - Submit a restocking order; 400 on empty items, non-positive quantity/budget, or total over budget
+- `GET|POST /api/tasks`, `PATCH|DELETE /api/tasks/{id}` - Session tasks; PATCH toggles pending/completed
+- `POST /api/purchase-orders` - Raise a PO against a backlog item; 404 unknown item, 400 if it already has one
+- `GET /api/purchase-orders/{backlog_item_id}` - The PO for a backlog item; 404 if none
 
 ## Common Issues
 1. Use unique keys in v-for (not `index`) - use `sku`, `month`, etc.
@@ -61,6 +66,9 @@ npm install && npm run dev
 3. Update Pydantic models when changing JSON data structure
 4. Inventory filters don't support month (no time dimension)
 5. Revenue goals: $800K/month single, $9.6M YTD all months
+6. Restocking orders live in `submitted_restock_orders` (in-memory, cleared on server restart) and carry no warehouse/category, so the shared filters don't apply to them
+7. `GET /api/tasks` returns only session-created tasks - the client merges them with per-user mock tasks it holds locally. Task ids are strings (`task-N`) so they can't collide with the client's integer mock ids, and the counter never recycles an id after a delete
+8. A backlog item can hold at most one purchase order, since `has_purchase_order` is a boolean flag
 
 ## File Locations
 - Views: `client/src/views/*.vue`
