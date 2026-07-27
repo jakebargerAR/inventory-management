@@ -6,6 +6,7 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },
@@ -112,6 +113,20 @@ export default {
     onTimeDelivery: 'On-Time Delivery',
     itemsCount: '{count} items',
     quantity: 'Qty',
+    submittedOrders: 'Submitted Orders',
+    submittedDescription: 'Restocking orders submitted this session',
+    noSubmittedOrders: 'No restocking orders submitted yet. Build one on the Restocking tab.',
+    leadTime: 'Lead Time',
+    leadTimeDays: '{days} days',
+    submittedTable: {
+      orderNumber: 'Order Number',
+      items: 'Items',
+      status: 'Status',
+      submitted: 'Submitted',
+      leadTime: 'Lead Time',
+      expectedDelivery: 'Expected Delivery',
+      totalValue: 'Total Value'
+    },
     table: {
       orderNumber: 'Order Number',
       orderId: 'Order ID',
@@ -188,6 +203,47 @@ export default {
     }
   },
 
+  // Restocking
+  restocking: {
+    title: 'Restocking',
+    description: 'Set a budget and build a restocking order from the demand forecast',
+    availableBudget: 'Available Budget',
+    budgetHelp: 'Drag to set how much you have available to spend this cycle.',
+    allocated: 'Allocated',
+    remaining: 'Remaining',
+    overBudget: 'Over Budget',
+    itemsSelected: 'Items Selected',
+    unitsOrdered: 'Units Ordered',
+    longestLeadTime: 'Longest Lead Time',
+    recommendations: 'Recommended Restock',
+    recommendationsHelp: 'Ranked by forecast shortfall. Adjust quantities or clear a row to change the order.',
+    fullyFunded: 'Fully funded',
+    partiallyFunded: 'Partial',
+    unfunded: 'Not funded',
+    noShortfall: 'No shortfall',
+    placeOrder: 'Place Order',
+    placing: 'Placing order...',
+    orderPlaced: 'Order {orderNumber} submitted. {count} items arriving by {date}.',
+    viewInOrders: 'View in Orders',
+    resetToRecommendation: 'Reset to recommendation',
+    nothingSelected: 'Select at least one item to place an order.',
+    exceedsBudget: 'Selection exceeds the available budget.',
+    submitFailed: 'Failed to place order',
+    table: {
+      include: '',
+      sku: 'SKU',
+      itemName: 'Item Name',
+      trend: 'Trend',
+      shortfall: 'Shortfall',
+      unitCost: 'Unit Cost',
+      quantity: 'Order Qty',
+      lineTotal: 'Line Total',
+      leadTime: 'Lead Time',
+      supplier: 'Supplier',
+      funding: 'Funding'
+    }
+  },
+
   // Filters
   filters: {
     timePeriod: 'Time Period',
@@ -206,7 +262,8 @@ export default {
     backordered: 'Backordered',
     inStock: 'In Stock',
     lowStock: 'Low Stock',
-    adequate: 'Adequate'
+    adequate: 'Adequate',
+    submitted: 'Submitted'
   },
 
   // Trends

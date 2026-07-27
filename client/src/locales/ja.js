@@ -6,6 +6,7 @@ export default {
     orders: '注文',
     finance: '財務',
     demandForecast: '需要予測',
+    restocking: '補充発注',
     companyName: '触媒コンポーネンツ',
     subtitle: '在庫管理システム'
   },
@@ -112,6 +113,20 @@ export default {
     onTimeDelivery: '定時配達',
     itemsCount: '{count}件',
     quantity: '数量',
+    submittedOrders: '送信済み発注',
+    submittedDescription: 'このセッションで送信された補充発注',
+    noSubmittedOrders: '補充発注はまだありません。補充発注タブで作成してください。',
+    leadTime: 'リードタイム',
+    leadTimeDays: '{days}日',
+    submittedTable: {
+      orderNumber: '注文番号',
+      items: '品目',
+      status: 'ステータス',
+      submitted: '送信日',
+      leadTime: 'リードタイム',
+      expectedDelivery: '予定納品日',
+      totalValue: '合計金額'
+    },
     table: {
       orderNumber: '注文番号',
       orderId: '注文ID',
@@ -189,6 +204,46 @@ export default {
   },
 
   // Filters
+  restocking: {
+    title: '補充発注',
+    description: '予算を設定し、需要予測から補充発注を作成します',
+    availableBudget: '利用可能予算',
+    budgetHelp: 'このサイクルで使用できる金額をスライダーで設定します。',
+    allocated: '割当額',
+    remaining: '残額',
+    overBudget: '予算超過',
+    itemsSelected: '選択品目数',
+    unitsOrdered: '発注数量',
+    longestLeadTime: '最長リードタイム',
+    recommendations: '推奨補充品目',
+    recommendationsHelp: '予測不足数の多い順。数量の変更や行の除外ができます。',
+    fullyFunded: '全額充当',
+    partiallyFunded: '一部充当',
+    unfunded: '未充当',
+    noShortfall: '不足なし',
+    placeOrder: '発注する',
+    placing: '送信中...',
+    orderPlaced: '発注 {orderNumber} を送信しました。{count}品目が {date} までに到着予定です。',
+    viewInOrders: '注文タブで確認',
+    resetToRecommendation: '推奨内容に戻す',
+    nothingSelected: '発注するには品目を1つ以上選択してください。',
+    exceedsBudget: '選択内容が利用可能予算を超えています。',
+    submitFailed: '発注の送信に失敗しました',
+    table: {
+      include: '',
+      sku: 'SKU',
+      itemName: '品目名',
+      trend: '傾向',
+      shortfall: '不足数',
+      unitCost: '単価',
+      quantity: '発注数量',
+      lineTotal: '小計',
+      leadTime: 'リードタイム',
+      supplier: '仕入先',
+      funding: '充当状況'
+    }
+  },
+
   filters: {
     timePeriod: '期間',
     location: '場所',
@@ -206,7 +261,8 @@ export default {
     backordered: 'バックオーダー',
     inStock: '在庫あり',
     lowStock: '在庫僅少',
-    adequate: '適量'
+    adequate: '適量',
+    submitted: '送信済み'
   },
 
   // Trends
